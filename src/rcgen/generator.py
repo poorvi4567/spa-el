@@ -56,6 +56,9 @@ class RCGenStream:
 
     def __iter__(self) -> Iterator[StreamItem]:
         rng = np.random.RandomState(self.seed + 1000)
+        for c in self.concepts.values():
+            if hasattr(c, "_reset_generator"):
+                c._reset_generator()
         global_idx = 0
 
         is_gradual = isinstance(self.transition, GradualSigmoidTransition)
@@ -107,7 +110,8 @@ class RCGenStream:
                     occurrence=occ,
                     segment_id=seg_id,
                     is_transition=is_trans,
-                    concept_name=self.concepts[active_cid].name
+                    concept_name=self.concepts[active_cid].name,
+                    scheduled_concept_id=curr_cid
                 )
                 global_idx += 1
 

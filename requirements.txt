@@ -2,3 +2,5 @@ river
 numpy
 pandas
 matplotlib
+scipy
+kafka-python-ng

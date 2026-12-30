@@ -101,9 +101,9 @@ class SELeCTSelector:
             # Log-likelihood proxy: n * (acc * log(p) + (1-acc) * log(1-p))
             # Using bounded accuracy as likelihood score
             p = np.clip(acc, 0.05, 0.95)
-            log_lik = min(n, 30) * (p * np.log(p) + (1.0 - p) * np.log(1.0 - p) + np.log(2.0))
+            log_lik = min(n, 30) * (p * np.log(0.9) + (1.0 - p) * np.log(0.1) - np.log(0.5))
             prior = self._transition_prior(self.active_state_id, sid)
-            scores[sid] = np.exp(np.clip(log_lik, -20.0, 20.0)) * prior
+            scores[sid] = np.exp(np.clip(log_lik, -60.0, 60.0)) * prior
 
         total = sum(scores.values())
         if total <= 0:

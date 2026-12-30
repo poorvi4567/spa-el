@@ -115,6 +115,7 @@ class PrequentialEvaluator:
         # We also collect per-segment slices
         current_seg_id = -1
         segment_items: Dict[int, List[int]] = {}
+        seg_cid: Dict[int, int] = {}
 
         for item in stream:
             # 1. Test
@@ -136,6 +137,7 @@ class PrequentialEvaluator:
             cids.append(item.concept_id)
             occs.append(item.occurrence)
             seg_ids.append(item.segment_id)
+            seg_cid[item.segment_id] = item.scheduled_concept_id
             correct_list.append(is_correct)
 
             if item.segment_id not in segment_items:
@@ -160,8 +162,11 @@ class PrequentialEvaluator:
 
         for sid, seg_corr in segment_items.items():
             corr_np = np.array(seg_corr, dtype=int)
+            cid = seg_cid[sid]
+            if cid < 0:
+                mask = (s_arr == sid)
+                cid = int(c_arr[mask][0])
             mask = (s_arr == sid)
-            cid = int(c_arr[mask][0])
             occ = int(o_arr[mask][0])
 
             w_acc = compute_warm_start_accuracy(corr_np, warm_window=self.warm_window)

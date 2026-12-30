@@ -1,3 +1,3 @@
 Comparison,Friedman_Stat,p_value,Significant_0.05,Nemenyi_CD,Avg_Ranks
-Phase 2 Baselines (Accuracy),38.50476190476195,2.987211446398286e-07,True,1.9469206455323236,"{'ADWIN-HT': 3.467, 'CPF': 3.533, 'FiCSUM': 3.2, 'Non-Adaptive HT (LB)': 6.0, 'RCD': 2.733, 'SELeCT': 2.067}"
-Phase 3 Low-Budget Query Policies (1-10% Acc),5.0743494423791695,0.1664331687592935,False,0.9026545898858407,"{'Drift-Alarm': 2.852, 'LESS (Ambiguity)': 2.63, 'Random': 2.093, 'Uncertainty': 2.426}"
+Phase 2 Baselines (Accuracy),37.70476190476194,4.325181234175543e-07,True,1.9469206455323236,"{'ADWIN-HT': 3.467, 'CPF': 3.467, 'FiCSUM': 3.2, 'Non-Adaptive HT (LB)': 6.0, 'RCD': 2.733, 'SELeCT': 2.133}"
+Phase 3 Low-Budget Query Policies (1-10% Acc),8.464684014869892,0.03732362343657743,True,0.9026545898858407,"{'Drift-Alarm': 3.0, 'LESS (Ambiguity)': 2.037, 'Random': 2.315, 'Uncertainty': 2.648}"

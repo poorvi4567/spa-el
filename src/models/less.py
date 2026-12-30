@@ -115,6 +115,10 @@ class LESSSelector(SELeCTSelector):
                     self.active_state_id,
                 ))
 
+        if drift_alarm and not self._bg_active:
+            self.bg_state = ConceptState(-1, window_size=self.window_size)
+            self._bg_active = True
+
         return y_hat, queried
 
     def learn_one(self, x: Dict[Any, float], y: int) -> None:

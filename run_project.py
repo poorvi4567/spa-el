@@ -73,6 +73,7 @@ def evaluate_model(model, stream, warm_window: int = 300, is_oracle: bool = Fals
     """Runs prequential evaluation and returns Accuracy, Kappa, C-F1, Mean Recurrence Gain, Query Rate."""
     preds, trues, cids, occs, seg_ids, state_ids, correct_list = [], [], [], [], [], [], []
     oracle_trees = {}
+    seg_cid = {}
 
     for item in stream:
         if is_oracle:
@@ -97,6 +98,7 @@ def evaluate_model(model, stream, warm_window: int = 300, is_oracle: bool = Fals
         cids.append(item.concept_id)
         occs.append(item.occurrence)
         seg_ids.append(item.segment_id)
+        seg_cid[item.segment_id] = item.scheduled_concept_id
         state_ids.append(sid)
         correct_list.append(int(y_hat == item.y))
 
@@ -115,7 +117,9 @@ def evaluate_model(model, stream, warm_window: int = 300, is_oracle: bool = Fals
     warm_dict = {}
     for seg_id in np.unique(s_arr):
         mask = s_arr == seg_id
-        cid = int(c_arr[mask][0])
+        cid = seg_cid[seg_id]
+        if cid < 0:
+            cid = int(c_arr[mask][0])
         occ = int(o_arr[mask][0])
         w_acc = compute_warm_start_accuracy(corr[mask], warm_window=warm_window)
         warm_dict.setdefault(cid, {})[occ] = w_acc
@@ -215,7 +219,7 @@ def run_all_phases(quick: bool = False, output_dir: str = "output/phase2_4"):
             for d in delays:
                 for retro in [False, True]:
                     stream = make_stream(s_name, seg_len=seg_len, reps=reps, seed=seed)
-                    pol = AmbiguityQueryPolicy(budget=0.10, tau=0.35, seed=seed)
+                    pol = RandomQueryPolicy(budget=0.10, seed=seed)
                     model = LESSSelector(query_policy=pol, label_delay=d, retroactive_correction=retro)
                     res = evaluate_model(model, stream, warm_window=warm_w, is_less=True)
                     delay_rows.append({

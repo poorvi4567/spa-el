@@ -149,5 +149,5 @@ class AmbiguityQueryPolicy(BaseQueryPolicy):
         gap = sorted_probs[0] - sorted_probs[1]
         if gap < self.tau or drift_alarm:
             return True
-        # Small periodic check to detect novel concepts
-        return bool(self.rng.rand() < (0.15 * self.budget))
+        # Spend remaining budget on periodic exploration so novel concepts are not missed
+        return bool(self.rng.rand() < self.budget)

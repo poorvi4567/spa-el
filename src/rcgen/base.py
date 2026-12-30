@@ -19,6 +19,7 @@ class StreamItem:
     segment_id: int       # 0-indexed segment sequence number
     is_transition: bool   # True if this point is in a gradual transition zone
     concept_name: str = ""
+    scheduled_concept_id: int = -1
 
 
 class BaseConcept(ABC):
